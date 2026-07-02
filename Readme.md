@@ -26,4 +26,12 @@ JS has 2 primary functions:
 
 
 event.preventDefault() -> a function that prevents the default behaviour of the browser after an event occurs
-N/B: The default behaviour of the browser after an event occurs is to refresh
+N/B: The default behaviour of the browser after an event occur
+
+*Deploying to Netlify*
+*paas* -> platform as a service -> cloud service model that allows developers to host /deploy apps without woryying about managing
+       hardware and resources e.g netlify , heroku, vercel
+*saas*  - software as a service -> cloud based applications that are ready to use e.g. google drive , icloud, github
+*iaas* - infra as a service -> managing hardware (servers) -> devops
+
+

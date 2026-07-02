@@ -11,7 +11,7 @@ function calculate_gross_salary(basic,benefits){
 }
 
 let gross_salary = calculate_gross_salary(basic_salary,benefits)
-document.getElementById('gross').innerHTML = gross_salary
+document.getElementById('gross').innerHTML = gross_salary.toFixed(2)
 
 
 function calculate_nhif(gross){
@@ -55,7 +55,7 @@ function calculate_nhif(gross){
 }
 
 let nhif = calculate_nhif(gross_salary)
-console.log(nhif)
+document.getElementById('nhif').innerHTML = nhif.toFixed(2)
 
 
 
@@ -70,7 +70,7 @@ function calculate_nssf(gross){
 }
 
 let nssf = calculate_nssf(gross_salary)
-console.log(nssf)
+document.getElementById('nssf').innerHTML = nssf.toFixed(2)
 
 
 function calculate_nhdf(gross){
@@ -78,9 +78,46 @@ function calculate_nhdf(gross){
 }
 
 let nhdf = calculate_nhdf(gross_salary)
-console.log(gross_salary)
+document.getElementById('nhdf').innerHTML = nhdf.toFixed(2)
 
 
+function calculate_taxable_income(gross,nhif,nhdf,nssf){
+    return gross - (nhif + nssf  + nhdf)
+}
+
+let taxable_income = calculate_taxable_income(gross_salary,nhif,nhdf,nssf)
+document.getElementById('taxable_income').innerHTML = taxable_income.toFixed(2)
+
+
+
+function calculate_payee(taxable_income){
+     let payee 
+     let relief = 2400
+     if(taxable_income >=0 && taxable_income <= 24000){
+        payee = 0
+     }else if(taxable_income > 24000 && taxable_income <=32333){
+        payee = (2400 + (taxable_income - 24000) * 0.25)
+     }else if(taxable_income >= 32333 && taxable_income <= 500000 ){
+        payee = (2400 + (8333 * 0.25) +(( taxable_income - 32333)* 0.3))
+     }else if(taxable_income > 500000 && taxable_income <= 800000){
+         payee = (2400 + (8333 * 0.25) + (467667 * 0.3) + ((taxable_income - 500000) + 0.325))
+     }else{
+        payee = (2400 + (8333 * 0.25) + (467667 * 0.3) + (300000 * 0.325) +( (taxable_income - 800_000) * 0.35))
+        
+     }
+     return payee - relief
+}
+
+let payee = calculate_payee(taxable_income)
+document.getElementById('payee').innerHTML = payee.toFixed(2)
+
+
+function calculate_net_salary(gross,nhif,nhdf,nssf,payee){
+    return gross - (nhif + nhdf + nssf + payee)
+}
+
+let net_salary = calculate_net_salary(gross_salary,nhif,nhdf,nssf,payee)
+document.getElementById('net_salary').innerHTML = net_salary.toFixed(2)
 
 
 })
